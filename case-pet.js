@@ -9,6 +9,7 @@
   const updatePlayLabel = () => { play.textContent = film.paused ? 'Play motion' : 'Pause motion'; };
   film.addEventListener('pause', updatePlayLabel);
   film.addEventListener('play', updatePlayLabel);
+  film.addEventListener('loadedmetadata', updatePlayLabel);
   play.addEventListener('click', () => {
     autoStart = false;
     if (film.paused) film.play().catch(updatePlayLabel);
@@ -60,6 +61,7 @@
     original.href = model.original;
     film.poster = model.poster;
     film.src = 'assets/pet/' + choice.value + '.webm';
+    updatePlayLabel();
     caption.textContent = model.caption;
     startWhenVisible();
   });
