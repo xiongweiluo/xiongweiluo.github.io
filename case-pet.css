@@ -183,6 +183,7 @@
 .model-demo figcaption { text-align: left; }
 .case-pet .ed-heading h2 { display: block; }
 .model-actions {
+  min-height: 39px;
   display: flex;
   align-items: center;
   gap: 16px;

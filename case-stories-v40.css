@@ -12,7 +12,7 @@
 .story-chapter+section.media-intro{margin-top:10px}
 .case-interaction .case-hero{max-width:940px}
 .case-interaction .case-hero .image-view{background:white}
-.case-interaction .case-hero img{object-fit:contain;aspect-ratio:auto;height:auto;max-height:none}
+.case-interaction .case-hero img{object-fit:contain;height:auto;max-height:none}
 .between-paired{display:grid;gap:18px;max-width:780px;margin:auto}
 .wide-matrix{overflow-x:auto;border-radius:5px;background:#000;padding:12px 0;scrollbar-width:thin}
 .wide-matrix .story-figure{min-width:720px}

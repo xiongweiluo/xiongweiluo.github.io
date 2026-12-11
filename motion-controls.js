@@ -28,7 +28,6 @@
       label();
     }
 
-    video.autoplay = !reduce.matches;
     video.addEventListener('play', label);
     video.addEventListener('pause', label);
     button.addEventListener('click', () => {

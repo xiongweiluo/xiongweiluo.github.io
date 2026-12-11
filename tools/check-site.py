@@ -5,6 +5,8 @@ from urllib.parse import urlsplit, unquote
 import re
 import sys
 
+from bundle_styles import bundles
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -21,7 +23,7 @@ class Page(HTMLParser):
                 continue
             if key == 'id':
                 self.ids.add(value)
-            if key in ('src', 'href', 'poster', 'xlink:href'):
+            if key in ('src', 'href', 'poster', 'xlink:href', 'data-clip'):
                 self.refs.append(value)
             if key == 'srcset' and not value.startswith('data:'):
                 self.refs.extend(item.strip().split()[0] for item in value.split(',') if item.strip())
@@ -48,6 +50,9 @@ def resolve(path, ref):
 
 def check():
     errors = []
+    for target, content in bundles():
+        if not target.exists() or target.read_text() != content:
+            errors.append(f'{target.name} is out of date. Run python3 tools/bundle_styles.py')
     count = 0
     for path in ROOT.rglob('*'):
         if '.git' in path.parts or path.suffix not in ('.html', '.css', '.js', '.svg'):
