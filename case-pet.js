@@ -1,30 +1,68 @@
 (() => {
-  const card = document.querySelector('.p-pet');
-  if (card) {
-    const button = card.querySelector('.pet-motion');
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let visible = false;
-    let paused = false;
-    function updateMotion() {
-      card.toggleAttribute('data-animate', !reduced.matches);
-      card.toggleAttribute('data-still', paused || !visible || document.hidden);
-      button.hidden = reduced.matches;
-      button.textContent = paused ? 'Play' : 'Pause';
-      button.setAttribute('aria-label', paused ? 'Play map animation' : 'Pause map animation');
-      button.setAttribute('aria-pressed', String(paused));
+  const film = document.querySelector('#model-film');
+  const choice = document.querySelector('#model-choice');
+  const caption = document.querySelector('#model-caption');
+  const play = document.querySelector('#model-play');
+  const original = document.querySelector('#model-original');
+  film.controls = false;
+  play.hidden = false;
+  const updatePlayLabel = () => { play.textContent = film.paused ? 'Play motion' : 'Pause motion'; };
+  film.addEventListener('pause', updatePlayLabel);
+  film.addEventListener('play', updatePlayLabel);
+  play.addEventListener('click', () => {
+    autoStart = false;
+    if (film.paused) film.play().catch(updatePlayLabel);
+    else film.pause();
+  });
+  const variants = {
+    'full-unet': {
+      original: original.href,
+      poster: 'assets/pet/997e8f8ce9b680fc9a7e.png',
+      caption: caption.textContent
+    },
+    'rgb-unet': {
+      original: 'assets/pet/09506bddeef647b1a5f2.gif',
+      poster: 'assets/pet/72b137b6a6638e36b8bc.png',
+      caption: 'This baseline feeds the aerial photograph alone through the U-Net encoder and decoder to estimate PET.'
+    },
+    'full-lora': {
+      original: 'assets/pet/49ed496fb3805dd707bf.gif',
+      poster: 'assets/pet/9f68a64c1edfd169f694.png',
+      caption: 'Rank-8 LoRA adapters tune the image features of the frozen DINOv3 encoder. The readout combines these features with the geographic inputs to estimate PET.'
     }
-    button.addEventListener('click', () => {
-      paused = !paused;
-      updateMotion();
-    });
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      updateMotion();
-    }).observe(card);
-    reduced.addEventListener('change', updateMotion);
-    document.addEventListener('visibilitychange', updateMotion);
-    updateMotion();
+  };
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false;
+  let autoStart = !reduced.matches;
+  function startWhenVisible() {
+    if (visible && autoStart && !document.hidden) {
+      autoStart = false;
+      film.play().catch(() => {});
+    }
   }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) startWhenVisible();
+    else if (!film.paused) {
+      autoStart = !reduced.matches;
+      film.pause();
+    }
+  }, {threshold: 0.25}).observe(film);
+  reduced.addEventListener('change', () => {
+    autoStart = !reduced.matches;
+    if (reduced.matches) film.pause();
+    else startWhenVisible();
+  });
+  document.addEventListener('visibilitychange', startWhenVisible);
+  choice.addEventListener('change', () => {
+    const model = variants[choice.value];
+    autoStart = !film.paused && !reduced.matches;
+    original.href = model.original;
+    film.poster = model.poster;
+    film.src = 'assets/pet/' + choice.value + '.webm';
+    caption.textContent = model.caption;
+    startWhenVisible();
+  });
 
   const slider = document.querySelector('#atlas-cut');
   if (slider) {

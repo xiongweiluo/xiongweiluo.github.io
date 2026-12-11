@@ -1,10 +1,11 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  document.querySelectorAll('.p-garden, .p-rhino').forEach(card => {
+  document.querySelectorAll('.p-garden, .p-rhino, .p-pet').forEach(card => {
     const video = card.querySelector('video');
     const button = card.querySelector('.motion-toggle, .scan-control');
     if (!video || !button) return;
     const iconOnly = button.classList.contains('scan-control');
+    const project = card.querySelector('h3').textContent.trim();
     let manual = false, visible = false;
 
     function label() {
@@ -12,7 +13,7 @@
       card.dataset.motionPaused = String(paused);
       if (iconOnly) {
         button.classList.toggle('playing', !paused);
-        button.setAttribute('aria-label', paused ? 'Play Family Garden animation' : 'Pause Family Garden animation');
+        button.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} ${project} animation`);
       } else {
         button.textContent = paused ? 'Play motion' : 'Pause motion';
         button.setAttribute('aria-label', paused ? 'Play project animation' : 'Pause project animation');
