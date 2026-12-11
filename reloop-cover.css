@@ -1,0 +1,148 @@
+/* Fit the square sign-in film and its timed overlays into a 16:9 project cover. */
+.cover-reloop {
+  container-type: inline-size;
+  background: linear-gradient(175deg, #cac866, #dbd67e);
+  color: #172742;
+  text-align: left;
+  font-family: system-ui, sans-serif;
+}
+
+.cover-reloop > :is(video, .motion-still) {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 1;
+  mask-image: linear-gradient(to right, transparent, black 4%);
+}
+
+.cover-reloop > span {
+  position: absolute;
+  left: 5.5%;
+  width: 37%;
+  line-height: 1.15;
+  letter-spacing: -.012em;
+}
+
+.scan-brand {
+  display: flex;
+  top: 9%;
+  align-items: center;
+  gap: 1.2cqw;
+  font-size: 3cqw;
+  font-weight: 650;
+}
+
+.scan-brand span {
+  display: grid;
+  place-items: center;
+  color: #ffda1a;
+  background: #073e78;
+  border-radius: 1.4cqw;
+  width: 5.6cqw;
+  height: 5.6cqw;
+  font-size: 4cqw;
+}
+
+.cover-reloop .scan-title {
+  top: 48%;
+  transform: translateY(-50%);
+  font-weight: 750;
+  font-size: 10cqw;
+  letter-spacing: -.035em;
+  line-height: .99;
+}
+
+.scan-caption {
+  bottom: 9%;
+  font-size: 3cqw;
+  font-weight: 550;
+}
+
+.scan-preview {
+  top: 24%;
+  background: white;
+  padding: 2cqw;
+  border-radius: 2.4cqw;
+  box-shadow: 0 1cqw 3cqw #073e7820;
+  font-size: 3.5cqw;
+  opacity: 0;
+  transform: translateY(1.5cqw);
+  transition: opacity .22s, transform .32s ease-out;
+}
+
+.scan-preview > span:first-of-type {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  padding: .8cqw;
+  background: #f2f6f9;
+  margin: 1.2cqw 0;
+  border-radius: 1cqw;
+  font-size: 2.5cqw;
+  line-height: 1.25;
+}
+
+.scan-preview img { width: 35%; mix-blend-mode: multiply; }
+.scan-preview b { font-size: 3cqw; }
+.scan-preview > span:last-child {
+  display: inline-block;
+  background: #0058a3;
+  color: white;
+  border-radius: 1cqw;
+  padding: 1cqw 1.5cqw;
+  font-size: 2.6cqw;
+  font-weight: 600;
+}
+
+.show-match .scan-preview { opacity: 1; transform: none; }
+.cover-reloop :is(.scan-title, .scan-caption) { transition: opacity .15s .14s; }
+.show-match :is(.scan-title, .scan-caption) { opacity: 0; transition-delay: 0s; }
+
+.scan-control {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.scan-control::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 28px;
+  margin: auto;
+  background: #fffae5e6;
+  border-radius: 50%;
+}
+
+.scan-control::after {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: 19px;
+  border-block: 5px solid transparent;
+  border-left: 8px solid #172742;
+}
+
+.scan-control.playing::after {
+  left: 18px;
+  height: 10px;
+  width: 4px;
+  border: 0;
+  border-inline: 2px solid #172742;
+  box-sizing: content-box;
+}
+
+.scan-control:hover::before { background: white; }
+.cover-reloop.scan-still video { display: none; }
+.cover-reloop.scan-still .motion-still { display: block; }
+@media (prefers-reduced-motion: reduce) {
+  .cover-reloop :is(.scan-title, .scan-caption, .scan-preview) { transition: none; }
+}
