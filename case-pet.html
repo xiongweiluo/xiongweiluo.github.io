@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swiss PET Atlas — Xiongwei Luo</title>
+  <meta name="description" content="Mapping afternoon heat stress at street scale in Bern and testing how aerial-image models perform across Swiss cities.">
+  <link rel="stylesheet" href="case-study.css"><link rel="stylesheet" href="top-navigation.css?v=horizontal-11">
+  <link rel="stylesheet" href="case-typography.css?v=2"><link rel="stylesheet" href="case-intro.css?v=2">
+  <link rel="stylesheet" href="wide-layout.css"><link rel="stylesheet" href="case-pet.css">
+</head>
+<body class="case-pet compact-case" id="top">
+<a class="skip-link" href="#case-content">Skip to case study</a>
+<header class="site-header"><div class="masthead"><a class="wordmark" href="index.html">Xiongwei Luo</a><span class="masthead-label">ETH Zürich · MSc student · prev.&nbsp;JD.com</span></div><nav aria-label="Main navigation" class="top-page-nav"><a aria-current="location" href="index.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact me</a></nav></header>
+<main class="case-shell">
+<a class="back-link" href="index.html#project-pet">← All projects</a>
+<section class="case-introduction" aria-labelledby="case-title">
+  <div class="intro-identity"><p class="project-type">Scientific Machine Learning · ETH Zürich</p><h1 id="case-title">Swiss PET Atlas</h1></div>
+  <p class="case-lede">Can an aerial photograph tell us where a street feels hottest at two in the afternoon?</p>
+  <dl class="intro-facts" data-count="4">
+    <div><dt>Context</dt><dd>Team course project</dd></div><div><dt>Year</dt><dd>2026</dd></div>
+    <div><dt>Study area</dt><dd>Five Swiss cities</dd></div><div><dt>Output</dt><dd>Heat-stress maps</dd></div>
+    <div class="intro-methods"><dt>Methods</dt><dd>Geospatial alignment · U-Net · DINOv3 with LoRA</dd></div>
+  </dl>
+  <div class="intro-links"><a href="assets/pet/bern-map.html">Explore the Bern map</a><a href="assets/pet/research.html">Read the research presentation</a></div>
+</section>
+<article id="case-content">
+  <figure class="pet-example">
+    <div class="pet-panels">
+      <div><img src="assets/pet/dbd8d88ce1c159cb6372.png" alt="Aerial photograph of the Bern river crossing"><strong>Aerial photograph</strong></div>
+      <div><img src="assets/pet/9c7869a609f1f6b9d319.png" alt="Official afternoon PET simulation for this river crossing"><strong>Official simulation</strong></div>
+      <div><img src="assets/pet/c03e613b9b7e6b1de787.png" alt="Full-input U-Net reconstruction of the same PET field"><strong>Model prediction</strong></div>
+    </div>
+    <figcaption>The same 405 m neighbourhood in Bern. Both heat maps use a 20–45 °C scale. Grey marks unscored cells.</figcaption>
+  </figure>
+  <section class="pet-section"><h2>Reading heat from the street</h2><div>
+    <p>Physiological equivalent temperature (PET) describes how hot outdoor conditions feel to a person. A tree’s shadow and an exposed stretch of pavement can have very different PET values in the same afternoon.</p>
+    <p>We aligned Bern’s 2020 aerial imagery with terrain and surface height, afternoon shade, sky visibility and water features. We trained models to reconstruct the city’s official 14:00 PET simulation on a 5 m grid. Keeping nearby tiles together let us evaluate predictions in held-out neighbourhoods.</p>
+  </div></section>
+  <section class="pet-section"><h2>What the models recovered</h2><div>
+    <p>On 247,643 Bern development cells, the full-input U-Net had a mean absolute error of <strong>1.56 °C</strong> across three training seeds. The interactive map displays predictions over 44.75% of the municipal grid and identifies the training and development areas.</p>
+    <p>For Bern, Luzern, Solothurn and Zürich, we compared models using aerial RGB alone. Giving each city equal weight, U-Net and DINOv3 with LoRA reached <strong>2.12 °C</strong> and <strong>2.14 °C</strong> development MAE. Their difference was small relative to the variation across spatial blocks.</p>
+  </div></section>
+  <section class="pet-section"><h2>Transfer to Winterthur</h2><div>
+    <p>In a separate transfer experiment, we adapted a Bern classifier with 50 local tiles and used 16 more to select a checkpoint. Across the 36 final evaluation tiles, mean overlap across 14 heat-stress classes rose from <strong>9.25% to 12.40% mIoU</strong>. The full presentation shows where the models still miss individual heat classes.</p>
+  </div></section>
+</article>
+<nav aria-label="Project navigation" class="case-pagination"><a href="case-rhino.html"><span>Previous project</span><strong>← RhinoCoder</strong></a><a class="all-projects" href="index.html#work">All projects</a><a href="case-jd.html"><span>Next project</span><strong>JD.com →</strong></a></nav>
+</main></body></html>
