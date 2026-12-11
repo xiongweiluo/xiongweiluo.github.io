@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="case-spacing.css?v=spacing-review-2">
   <link rel="stylesheet" href="case-intro.css?v=2">
   <link rel="stylesheet" href="wide-layout.css">
-  <link rel="stylesheet" href="case-reloop.css">
+  <link rel="stylesheet" href="case-reloop.css?v=visual-2">
 </head>
 <body class="case-reloop compact-case" id="top">
   <a class="skip-link" href="#case-content">Skip to case study</a>
@@ -37,7 +37,7 @@
         <p class="project-type">Team project</p>
         <h1 id="case-title">ReLoop Scout</h1>
       </div>
-      <p class="case-lede">Can a returned chair go back on the sales floor? Scout flags visible wear, guides staff through a stability check and calculates a buyback offer.</p>
+      <p class="case-lede">Scout helps store staff decide whether to buy back, repair or resell returned furniture.</p>
       <dl class="intro-facts" data-count="4">
         <div><dt>Users</dt><dd>Store and workshop staff</dd></div>
         <div><dt>Context</dt><dd>Student team project</dd></div>
@@ -52,45 +52,57 @@
     </section>
 
     <figure class="case-hero" id="demo">
-      <video controls playsinline preload="none" width="1440" height="810" poster="assets/reloop/cover.webp" aria-label="ReLoop Scout silent demo" aria-describedby="demo-caption">
+      <video controls playsinline preload="none" width="1440" height="810" poster="assets/reloop/intake.webp" aria-label="ReLoop Scout silent demo" aria-describedby="demo-caption">
         <source src="assets/reloop/reloop-scout.mp4" type="video/mp4">
         <a href="assets/reloop/reloop-scout.mp4">Download the demo</a>
       </video>
-      <figcaption id="demo-caption">49-second silent demo · Follow the red chair from intake to a sample CHF 20 offer. The architecture appears at 0:15 and Scout’s tool call at 0:31.</figcaption>
+      <figcaption id="demo-caption">Silent demo · 49 seconds</figcaption>
     </figure>
 
     <article class="edit50" id="case-content">
       <section class="ed-section">
         <header class="ed-heading">
-          <h2><span>01</span>What can a photo tell us?</h2>
-          <p>Scout can flag worn paint. To find out whether a joint is loose, someone has to test the chair. The workbench keeps photo findings separate from physical checks and holds resale until staff confirm stability.</p>
+          <h2><span>01</span>From photo to offer</h2>
+          <p>Scout spots worn paint. Staff test the joint before confirming the buyback offer.</p>
+        </header>
+        <div class="chair-sequence">
+          <img src="assets/reloop/paint.webp" width="960" height="540" loading="lazy" alt="Scout highlights worn paint on the chair back.">
+          <img src="assets/reloop/joint.webp" width="960" height="540" loading="lazy" alt="Scout flags the joint under the seat for a physical check.">
+          <img src="assets/reloop/stability.webp" width="960" height="540" loading="lazy" alt="A staff member tests the leg and confirms the joint is stable.">
+          <img src="assets/reloop/offer.webp" width="960" height="540" loading="lazy" alt="The sample buyback offer is CHF 20.">
+        </div>
+      </section>
+
+      <section class="ed-section">
+        <header class="ed-heading">
+          <h2><span>02</span>How the agents work together</h2>
+          <p>One agent reviews photos. The other compares options and drafts orders for staff approval.</p>
         </header>
         <figure class="ed-figure">
           <img src="assets/reloop/architecture.webp" width="1920" height="1080" loading="lazy" alt="Streamlit sends photos and case questions to Scout. Seven Python tools support staff decisions. SQLite records orders and stock reservations.">
-          <figcaption>Scout can compare routes and draft a work order. Only staff can approve it. <a href="assets/reloop/architecture.webp" target="_blank" rel="noopener">Full diagram ↗</a></figcaption>
+          <figcaption><a href="assets/reloop/architecture.webp" target="_blank" rel="noopener">Full diagram ↗</a></figcaption>
         </figure>
       </section>
 
       <section class="ed-section">
         <header class="ed-heading">
-          <h2><span>02</span>When should we reserve parts?</h2>
-          <p>A returned shelf needs two wooden dowels. If a draft reserved them, an abandoned order could tie up stock. When staff approve the repair, the system checks availability again and reserves the pair in the same transaction.</p>
+          <h2><span>03</span>Two missing dowels</h2>
+          <p>The workshop reserves two dowels when staff approve the shelf repair.</p>
         </header>
         <div class="repair-example">
-          <img src="assets/reloop/shelf.jpg" width="444" height="444" loading="lazy" alt="Illustration of the four-compartment shelf in the sample return">
-          <table aria-label="Workshop stock of wooden dowels in a sample repair">
-            <thead>
-              <tr><th scope="col">Repair step</th><th scope="col">Available</th><th scope="col">Reserved</th><th scope="col">Used</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Check stock</th><td>40</td><td>0</td><td>0</td></tr>
-              <tr><th scope="row">Save draft</th><td>40</td><td>0</td><td>0</td></tr>
-              <tr><th scope="row">Approve repair</th><td>38</td><td>2</td><td>0</td></tr>
-              <tr><th scope="row">Close order</th><td>38</td><td>0</td><td>2</td></tr>
-            </tbody>
-          </table>
+          <a href="assets/reloop/match.webp" target="_blank" rel="noopener" aria-label="Enlarge the product match screen">
+            <img src="assets/reloop/match.webp" width="768" height="980" loading="lazy" alt="The workbench matches a returned white KALLAX shelf to article 202.758.14.">
+          </a>
+          <a href="assets/reloop/fittings.webp" target="_blank" rel="noopener" aria-label="Enlarge the fittings checklist">
+            <img src="assets/reloop/fittings.webp" width="1236" height="518" loading="lazy" alt="The fittings checklist shows two missing wooden dowels out of fourteen.">
+          </a>
+          <ol class="dowel-stock" aria-label="Workshop stock of 40 wooden dowels">
+            <li>Draft<span aria-hidden="true"></span><strong>40 available</strong></li>
+            <li>Approved<span aria-hidden="true"></span><strong>2 reserved</strong></li>
+            <li>Closed<span aria-hidden="true"></span><strong>2 used</strong></li>
+          </ol>
         </div>
-        <p class="ed-caption">Independent student project unaffiliated with IKEA. Prices and stock levels are illustrative.</p>
+        <p class="ed-caption">Student prototype unaffiliated with IKEA. Prices and stock are illustrative.</p>
       </section>
     </article>
     <nav aria-label="Project navigation" class="case-pagination">
