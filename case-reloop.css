@@ -1,0 +1,47 @@
+.case-reloop .case-hero video,
+.repair-example img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.case-reloop .edit50 {
+  --accent: #155b8f;
+  --ink: #1e3546;
+  --muted: #51616d;
+}
+
+.case-reloop figcaption a {
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.repair-example {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--case-heading-gap);
+  align-items: center;
+}
+
+.repair-example table {
+  table-layout: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.repair-example :is(th, td) {
+  width: auto;
+  padding: 12px 4px;
+  font-size: 13px;
+  text-align: right;
+}
+
+.repair-example th:first-child { text-align: left; }
+.repair-example tbody th { color: var(--ink); }
+.repair-example tbody tr:nth-child(3) { background: #eef6fa; }
+
+@media (max-width: 700px) {
+  .repair-example { grid-template-columns: 1fr; }
+  .repair-example img { width: 50%; margin: 0 auto; }
+  .repair-example :is(th, td) { font-size: 12px; padding: 10px 2px; }
+}
